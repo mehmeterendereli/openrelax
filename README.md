@@ -146,8 +146,9 @@ lists Run and RunOnce registrations and shortcuts in both Startup folders.
 It does not determine enabled state or enumerate services and scheduled tasks.
 Use the Windows Settings buttons to uninstall apps, change startup settings,
 or review Windows and optional driver updates. **App Updates** shows a preview
-from the official Microsoft WinGet source when App Installer is available. WinGet
-contacts its source to check for updates. OpenRelax displays the output and
+from the configured WinGet source named `winget` (Microsoft's repository by
+default) when App Installer is available. WinGet contacts its source to check
+for updates, and previews have a 45-second limit. OpenRelax displays the output and
 leaves updates to the user.
 
 **AI App Caches** is an opt-in **Settings** category. OpenRelax scans known

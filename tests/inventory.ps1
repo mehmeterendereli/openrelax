@@ -80,7 +80,7 @@ function Test-OpenRelaxUpdatePreviewContracts {
     function Get-OpenRelaxWinGetPath { return $script:FixtureWinGetPath }
     function Invoke-OpenRelaxInventoryProcess([Diagnostics.ProcessStartInfo]$Info, [int]$TimeoutMilliseconds) {
         $script:FixtureLaunch = $Info
-        Assert-Inventory ($TimeoutMilliseconds -gt 0 -and $TimeoutMilliseconds -le 30000) 'WinGet preview requires a bounded wait.'
+        Assert-Inventory ($TimeoutMilliseconds -gt 0 -and $TimeoutMilliseconds -le 45000) 'WinGet preview requires a bounded wait.'
         return $script:FixtureWinGetResult
     }
 

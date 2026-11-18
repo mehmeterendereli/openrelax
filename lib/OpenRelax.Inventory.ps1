@@ -218,7 +218,7 @@ function Get-OpenRelaxAppUpdatePreview {
     $info.StandardOutputEncoding = [Text.Encoding]::UTF8
     $info.StandardErrorEncoding = [Text.Encoding]::UTF8
     try {
-        $capture = Invoke-OpenRelaxInventoryProcess -Info $info -TimeoutMilliseconds 20000
+        $capture = Invoke-OpenRelaxInventoryProcess -Info $info -TimeoutMilliseconds 45000
     } catch {
         $result.Status = 'Failed'
         $result.UpdateState = 'Failed'
