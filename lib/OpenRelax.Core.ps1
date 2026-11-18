@@ -8,7 +8,7 @@ function Get-DefaultSettings {
         closeToTray = $true; runAtStartup = $false; weeklyClean = $false
         trimRam = $false; clearDns = $false
         trapNotify = $true; trapRecordCommandLines = $false; trapEnabled = $true
-        categories = @{ temp = $true; browser = $true; discord = $true; shader = $false; wer = $false; wu = $false; gpusetup = $false; devcache = $false; recycle = $false }
+        categories = @{ temp = $true; browser = $true; discord = $true; shader = $false; wer = $false; wu = $false; gpusetup = $false; devcache = $false; aicache = $false; recycle = $false }
         stats = @{ totalCleanedBytes = [long]0; totalRuns = 0; lastClean = '' }
     }
 }
@@ -31,7 +31,7 @@ function Read-SettingsDocument {
         $result.Settings.language = $document.language
         $result.Settings.autoBoostLimit = [int]$document.autoBoostLimit
         # Categories added after schema 2 may be absent from older files; they keep their safe default.
-        $optionalCategories = @('devcache')
+        $optionalCategories = @('devcache','aicache')
         if ($null -eq $document.categories -or $document.categories -is [array] -or $document.categories -is [string]) { throw 'Invalid categories.' }
         foreach ($key in @($result.Settings.categories.Keys)) {
             if ($key -in $optionalCategories -and -not $document.categories.PSObject.Properties[$key]) { continue }
@@ -235,7 +235,7 @@ function Invoke-Maintenance {
     }
     if (-not $Options.ContainsKey('Keys')) { $Options.Keys = @() }
     $result = @{ Bytes = [long]0; Count = [long]0; Skipped = 0; Errors = @(); Status = 'Success'; Ram = $null }
-    $restricted = @('recycle','wu','wer','gpusetup','shader','devcache')
+    $restricted = @('recycle','wu','wer','gpusetup','shader','devcache','aicache')
     if (-not $Options.Headless -and -not $Options.Confirmed) { throw 'Interactive maintenance requires confirmation.' }
     foreach ($category in (Get-JunkCategories)) {
         if ($Options.Keys -notcontains $category.Key) { continue }

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+- **Maintenance tools.** Scan a chosen folder for content-verified duplicate files, inventory installed desktop apps and startup registrations, preview available WinGet updates, and open the corresponding Windows Settings. Disk analysis can now target a selected folder.
+- **AI app caches.** Optional, interactive cleanup for known Cursor, Claude Desktop and ChatGPT/Codex Desktop caches, with a 24-hour file age requirement.
+
 ### Changed
 - **First-run language.** Without a settings file OpenRelax starts in Turkish on a Turkish Windows display language and in English otherwise (it was always Turkish). Saved settings keep their language.
 

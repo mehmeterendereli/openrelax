@@ -119,6 +119,46 @@ $script:Strings = @{
         cat_gpusetup     = 'GPU Kurulum Kalıntıları'
         cat_devcache     = 'Geliştirici Önbellekleri (npm, pip, NuGet, Yarn)'
         cat_recycle      = 'Geri Dönüşüm Kutusu'
+        cat_aicache       = 'AI Uygulaması Önbellekleri'
+        warnAicache       = 'Yalnız seçili AI uygulamalarının yeniden oluşturulabilen önbellekleri temizlenir.'
+        navTools          = 'Araçlar'
+        toolsTitle        = 'BAKIM ARAÇLARI'
+        toolsDuplicates   = 'Yinelenenler'
+        toolsUpdates      = 'Güncellemeler'
+        toolsUpdateDone   = 'WinGet güncelleme önizlemesi'
+        toolsUpdateAbsent = 'Microsoft WinGet bu bilgisayarda kullanılamıyor.'
+        toolsUpdateFailed = 'WinGet güncellemeleri listelerken hata verdi.'
+        toolsUpdateTimed  = 'WinGet süre sınırında yanıt vermedi.'
+        toolsUpdateOutput = 'WinGet güncelleme önizlemesi çıktısı'
+        toolsCopyPath     = 'Yolu Kopyala'
+        toolsCopyFailed   = 'Dosya yolu panoya kopyalanamadı.'
+        toolsApps         = 'Uygulamalar'
+        toolsStartup      = 'Başlangıç Öğeleri'
+        toolsCancel       = 'Durdur'
+        toolsCancelling   = 'Duruyor…'
+        toolsIdle         = 'İçeriği aynı dosyaları bulun veya uygulama kayıtlarını inceleyin.'
+        toolsPickFolder   = 'Taranacak klasörü seçin'
+        toolsWorking      = 'Taranıyor…'
+        toolsSuccess      = '{0:N0} sonuç'
+        toolsPartial      = '{0:N0} sonuç · tarama eksik · {1:N0} öğe atlandı'
+        toolsStopped      = '{0:N0} sonuç · tarama durduruldu'
+        toolsFailed       = 'Tarama tamamlanamadı.'
+        toolsList         = 'Bakım aracı sonuçları'
+        toolsGroup        = 'Grup'
+        toolsFile         = 'Dosya'
+        toolsName         = 'Ad'
+        toolsVersion      = 'Sürüm'
+        toolsPublisher    = 'Yayıncı'
+        toolsSource       = 'Kaynak'
+        toolsScope        = 'Kapsam'
+        toolsUser         = 'Kullanıcı'
+        toolsMachine      = 'Bilgisayar'
+        toolsStartupFolder = 'Başlangıç klasörü'
+        toolsWinApps      = 'Uygulama Ayarları'
+        toolsWinStartup   = 'Başlangıç Ayarları'
+        toolsWinUpdate    = 'Windows Update'
+        toolsSettingsFailed = 'Windows Ayarları açılamadı.'
+        btnDiskFolder     = 'Klasör Seç'
         adminRequired    = '(yönetici gerekli)'
         settingsCats     = 'TEMİZLİK KATEGORİLERİ'
         settingsGeneral  = 'GENEL AYARLAR'
@@ -133,7 +173,9 @@ $script:Strings = @{
         statLast         = 'Son bakım:'
         never            = 'Henüz yok'
         diskTitle        = 'EN BÜYÜK KLASÖRLER'
-        diskDesc         = 'Kullanıcı profilinizde en çok yer kaplayan klasörler (salt okunur analiz).'
+        diskDesc         = 'Kullanıcı profilini analiz edin veya yerel klasör seçin.'
+        diskTarget       = 'Taranan klasör: {0}'
+        diskPartialTarget = 'Eksik analiz: {0}'
         btnAnalyze       = 'Analiz Et'
         analyzing        = 'Analiz...'
         colFolder        = 'Klasör'
@@ -312,6 +354,46 @@ $script:Strings = @{
         cat_gpusetup     = 'GPU Installer Leftovers'
         cat_devcache     = 'Developer Caches (npm, pip, NuGet, Yarn)'
         cat_recycle      = 'Recycle Bin'
+        cat_aicache       = 'AI App Caches'
+        warnAicache       = 'Only regenerable caches from supported AI apps are cleaned.'
+        navTools          = 'Tools'
+        toolsTitle        = 'MAINTENANCE TOOLS'
+        toolsDuplicates   = 'Duplicate Files'
+        toolsUpdates      = 'App Updates'
+        toolsUpdateDone   = 'WinGet update preview'
+        toolsUpdateAbsent = 'Microsoft WinGet is unavailable on this computer.'
+        toolsUpdateFailed = 'WinGet could not list available updates.'
+        toolsUpdateTimed  = 'WinGet did not finish within the time limit.'
+        toolsUpdateOutput = 'WinGet update preview output'
+        toolsCopyPath     = 'Copy Path'
+        toolsCopyFailed   = 'Could not copy the file path.'
+        toolsApps         = 'Installed Apps'
+        toolsStartup      = 'Startup Items'
+        toolsCancel       = 'Stop'
+        toolsCancelling   = 'Stopping…'
+        toolsIdle         = 'Find files with identical contents or inspect app registrations.'
+        toolsPickFolder   = 'Select a folder to scan'
+        toolsWorking      = 'Scanning…'
+        toolsSuccess      = '{0:N0} results'
+        toolsPartial      = '{0:N0} results · incomplete scan · {1:N0} items skipped'
+        toolsStopped      = '{0:N0} results · scan stopped'
+        toolsFailed       = 'The scan could not be completed.'
+        toolsList         = 'Maintenance tool results'
+        toolsGroup        = 'Group'
+        toolsFile         = 'File'
+        toolsName         = 'Name'
+        toolsVersion      = 'Version'
+        toolsPublisher    = 'Publisher'
+        toolsSource       = 'Source'
+        toolsScope        = 'Scope'
+        toolsUser         = 'User'
+        toolsMachine      = 'Machine'
+        toolsStartupFolder = 'Startup folder'
+        toolsWinApps      = 'App Settings'
+        toolsWinStartup   = 'Startup Settings'
+        toolsWinUpdate    = 'Windows Update'
+        toolsSettingsFailed = 'Windows Settings could not be opened.'
+        btnDiskFolder     = 'Select Folder'
         adminRequired    = '(admin required)'
         settingsCats     = 'CLEANUP CATEGORIES'
         settingsGeneral  = 'GENERAL SETTINGS'
@@ -326,7 +408,9 @@ $script:Strings = @{
         statLast         = 'Last cleanup:'
         never            = 'Not yet'
         diskTitle        = 'LARGEST FOLDERS'
-        diskDesc         = 'Folders taking the most space in your user profile (read-only analysis).'
+        diskDesc         = 'Analyze your user profile or choose a local folder.'
+        diskTarget       = 'Scanned folder: {0}'
+        diskPartialTarget = 'Incomplete analysis: {0}'
         btnAnalyze       = 'Analyze'
         analyzing        = 'Analyzing...'
         colFolder        = 'Folder'
@@ -467,7 +551,7 @@ function T {
 # Serialized engine source, injected into every background runspace so the
 # worker and the UI share a single implementation.
 $script:EngineCode = ''
-foreach ($fnName in 'Format-Bytes', 'Get-JunkCategories', 'Test-PathWithin', 'Assert-NoReparseAncestors', 'Assert-CleanupPath', 'Get-SafeTreeEntries', 'Invoke-JunkWalk', 'Measure-JunkPaths', 'Get-RecycleBinInfo', 'Remove-JunkPaths', 'Wait-ServiceState', 'Invoke-WindowsUpdateCacheCleanup', 'Select-TrimTargets', 'Invoke-RamTrim', 'Invoke-Maintenance') {
+foreach ($fnName in 'Format-Bytes', 'Get-AiCacheTargets', 'Get-JunkCategories', 'Test-PathWithin', 'Assert-NoReparseAncestors', 'Assert-CleanupPath', 'Get-SafeTreeEntries', 'Invoke-JunkWalk', 'Measure-JunkPaths', 'Get-RecycleBinInfo', 'Remove-JunkPaths', 'Wait-ServiceState', 'Invoke-WindowsUpdateCacheCleanup', 'Select-TrimTargets', 'Invoke-RamTrim', 'Invoke-Maintenance') {
     $script:EngineCode += "function $fnName {`n" + (Get-Command $fnName).Definition + "`n}`n"
 }
 # The embedded Fotokapan sampler's runspace gets only what it needs.
@@ -539,17 +623,46 @@ param($Sync, $Opt)
 try {
     # One bounded read-only walk with per-folder totals instead of a walk per folder.
     # Files directly in the target get their own row (empty name, RootFiles).
+    if ($Opt.Target -notmatch '^[A-Za-z]:[\\/]') { throw 'Disk analysis requires an absolute local folder.' }
+    $target = [IO.Path]::GetFullPath($Opt.Target)
+    $root = [IO.Path]::GetPathRoot($target)
+    if ([IO.DriveInfo]::new($root).DriveType -notin @('Fixed','Removable','CDRom','Ram') -or
+        $target.Substring($root.Length).Contains(':') -or -not [IO.Directory]::Exists($target)) {
+        throw 'The selected local folder is unavailable.'
+    }
     $Sync.DiskRunning = $true
-    $w = Invoke-JunkWalk -Root $Opt.Target -ByTopFolder -BudgetMs 90000
+    $w = Invoke-JunkWalk -Root $target -ByTopFolder -BudgetMs 90000
     $Sync.DiskRunning = $false
     $rows = foreach ($k in @($w.Folders.Keys)) { @{ Name = [string]$k; Size = [long]$w.Folders[$k]; Partial = [bool]$w.Partial; RootFiles = ([string]$k -eq '') } }
     $top = @($rows | Sort-Object -Property @{ Expression = { $_.Size } } -Descending | Select-Object -First 10)
     $partial = $w.Partial -or $w.Skipped -or $w.ErrorCount
-    $Sync.DiskResult = @{ Rows = $top; Count = $w.Folders.Count; Status = $(if ($partial) { 'Partial' } else { 'Success' }); Errors = @($w.Errors); Skipped = $w.Skipped }
+    $Sync.DiskResult = @{ Target = $target; Rows = $top; Count = $w.Folders.Count; Status = $(if ($partial) { 'Partial' } else { 'Success' }); Errors = @($w.Errors); Skipped = $w.Skipped }
 } catch {
     $Sync.DiskRunning = $false
-    $Sync.DiskResult = @{ Rows = @(); Count = 0; Status = 'Failed'; Errors = @($_.Exception.Message); Skipped = 0 }
+    $Sync.DiskResult = @{ Target = $Opt.Target; Rows = @(); Count = 0; Status = 'Failed'; Errors = @($_.Exception.Message); Skipped = 0 }
 }
+'@
+
+$script:ToolsTaskCode = @'
+param($Sync, $Opt)
+try {
+    if ($Opt.Kind -eq 'Duplicates') {
+        . (Join-Path $Opt.LibraryDir 'OpenRelax.Duplicates.ps1')
+        $result = Find-OpenRelaxDuplicates -Root $Opt.Target -Cancel {
+            $Sync.Beat = [DateTime]::UtcNow
+            return [bool]$Sync.CancelTools
+        }
+    } elseif ($Opt.TestMode) {
+        $result = @{ Status = 'Success'; Rows = @(); Skipped = 0; UpdateState = 'Unavailable' }
+    } else {
+        . (Join-Path $Opt.LibraryDir 'OpenRelax.Inventory.ps1')
+        $result = if ($Opt.Kind -eq 'Updates') { Get-OpenRelaxAppUpdatePreview } else { Get-OpenRelaxInventory -Kind $Opt.Kind }
+    }
+} catch {
+    $result = @{ Status = 'Failed'; Rows = @(); Skipped = 0 }
+}
+$result.Kind = $Opt.Kind
+$Sync.ToolsResult = $result
 '@
 
 # Embedded Fotokapan: samples CPU while OpenRelax runs (no administrator
@@ -1047,6 +1160,12 @@ $script:Sync.ScanResult = $null
 $script:Sync.CleanResult = $null
 $script:Sync.RamResult = $null
 $script:Sync.DiskResult = $null
+$script:DiskTarget = $null
+$script:LastDiskResult = $null
+$script:Sync.ToolsResult = $null
+$script:Sync.CancelTools = $false
+$script:ToolsKind = $null
+$script:LastToolsResult = $null
 $script:Tasks = New-Object System.Collections.ArrayList
 
 # UI state
@@ -1281,8 +1400,9 @@ $btnNavDash = New-Object System.Windows.Forms.Button
 $btnNavSettings = New-Object System.Windows.Forms.Button
 $btnNavDisk = New-Object System.Windows.Forms.Button
 $btnNavTrap = New-Object System.Windows.Forms.Button
-$navButtons = @($btnNavDash, $btnNavSettings, $btnNavDisk, $btnNavTrap)
-$navTags = @('dash', 'settings', 'disk', 'trap')
+$btnNavTools = New-Object System.Windows.Forms.Button
+$navButtons = @($btnNavDash, $btnNavSettings, $btnNavDisk, $btnNavTrap, $btnNavTools)
+$navTags = @('dash', 'settings', 'disk', 'trap', 'tools')
 $navX = 18
 for ($i = 0; $i -lt $navButtons.Count; $i++) {
     $b = $navButtons[$i]
@@ -1332,6 +1452,12 @@ $viewTrap.BackColor = [System.Drawing.ColorTranslator]::FromHtml('#0B0F19')
 $viewTrap.Visible = $false
 $contentHost.Controls.Add($viewTrap)
 
+$viewTools = [Windows.Forms.Panel]::new()
+$viewTools.Size = $viewTrap.Size
+$viewTools.BackColor = $viewTrap.BackColor
+$viewTools.Visible = $false
+$contentHost.Controls.Add($viewTools)
+
 function Show-View {
     param([string]$Name)
     $script:ActiveView = $Name
@@ -1339,6 +1465,7 @@ function Show-View {
     $viewSettings.Visible = ($Name -eq 'settings')
     $viewDisk.Visible = ($Name -eq 'disk')
     $viewTrap.Visible = ($Name -eq 'trap')
+    $viewTools.Visible = ($Name -eq 'tools')
     if ($Name -eq 'trap') { Update-TrapView }
     foreach ($b in $navButtons) {
         if ($b.Tag -eq $Name) {
@@ -1359,6 +1486,7 @@ $btnNavDash.add_Click($script:NavClickHandler)
 $btnNavSettings.add_Click($script:NavClickHandler)
 $btnNavDisk.add_Click($script:NavClickHandler)
 $btnNavTrap.add_Click($script:NavClickHandler)
+$btnNavTools.add_Click($script:NavClickHandler)
 #endregion
 
 #region 11. Dashboard view - left column (RAM, CPU, system cards)
@@ -1773,7 +1901,7 @@ $script:CategoryChangedHandler = {
     if (-not (Save-Settings)) { $script:Settings.categories[$sender.Tag] = $old; $script:UILoading = $true; try { $sender.Checked = $old } finally { $script:UILoading = $false } }
 }
 
-$catKeys = @('temp', 'browser', 'discord', 'shader', 'wer', 'wu', 'gpusetup', 'devcache', 'recycle')
+$catKeys = @('temp', 'browser', 'discord', 'shader', 'wer', 'wu', 'gpusetup', 'devcache', 'aicache', 'recycle')
 $catY = 38
 foreach ($catKey in $catKeys) {
     $chk = New-Object System.Windows.Forms.CheckBox
@@ -2042,7 +2170,8 @@ $diskDesc = New-Object System.Windows.Forms.Label
 $diskDesc.Font = New-Object System.Drawing.Font("Segoe UI", 8)
 $diskDesc.ForeColor = [System.Drawing.ColorTranslator]::FromHtml('#94A3B8')
 $diskDesc.Location = New-Object System.Drawing.Point(12, 30)
-$diskDesc.Size = New-Object System.Drawing.Size(470, 30)
+$diskDesc.Size = New-Object System.Drawing.Size(330, 30)
+$diskDesc.AutoEllipsis = $true
 $diskCard.Controls.Add($diskDesc)
 
 $btnAnalyze = New-Object System.Windows.Forms.Button
@@ -2056,6 +2185,16 @@ $btnAnalyze.ForeColor = [System.Drawing.ColorTranslator]::FromHtml('#3B82F6')
 $btnAnalyze.BackColor = [System.Drawing.Color]::Transparent
 $btnAnalyze.Cursor = [System.Windows.Forms.Cursors]::Hand
 $diskCard.Controls.Add($btnAnalyze)
+
+$btnDiskFolder = [Windows.Forms.Button]::new()
+$btnDiskFolder.Size = $btnAnalyze.Size
+$btnDiskFolder.Location = [Drawing.Point]::new(358,14)
+$btnDiskFolder.FlatStyle = $btnAnalyze.FlatStyle
+$btnDiskFolder.FlatAppearance.BorderColor = $btnAnalyze.FlatAppearance.BorderColor
+$btnDiskFolder.Font = $btnAnalyze.Font
+$btnDiskFolder.ForeColor = $btnAnalyze.ForeColor
+$btnDiskFolder.Cursor = $btnAnalyze.Cursor
+$diskCard.Controls.Add($btnDiskFolder)
 
 $lvDisk = New-Object System.Windows.Forms.ListView
 $lvDisk.Location = New-Object System.Drawing.Point(12, 64)
@@ -2077,7 +2216,7 @@ Register-CardHover $diskCard
 #endregion
 
 #region 14b. Fotokapan (spike trap) view
-function New-TrapLabel($Parent, $X, $Y, $Size, $Bold, $Color) {
+function New-ViewLabel($Parent, $X, $Y, $Size, $Bold, $Color) {
     $l = New-Object System.Windows.Forms.Label
     $style = [System.Drawing.FontStyle]::Regular
     if ($Bold) { $style = [System.Drawing.FontStyle]::Bold }
@@ -2089,7 +2228,7 @@ function New-TrapLabel($Parent, $X, $Y, $Size, $Bold, $Color) {
     return $l
 }
 
-function New-TrapButton($Parent, $X, $Y, $Color) {
+function New-ViewButton($Parent, $X, $Y, $Color) {
     $b = New-Object System.Windows.Forms.Button
     $b.Size = New-Object System.Drawing.Size(104, 30)
     $b.Location = New-Object System.Drawing.Point($X, $Y)
@@ -2104,7 +2243,7 @@ function New-TrapButton($Parent, $X, $Y, $Color) {
     return $b
 }
 
-function New-TrapList($Parent, $X, $Y, $W, $H, [int[]]$Widths) {
+function New-ViewList($Parent, $X, $Y, $W, $H, [int[]]$Widths) {
     $lv = New-Object System.Windows.Forms.ListView
     $lv.Location = New-Object System.Drawing.Point($X, $Y)
     $lv.Size = New-Object System.Drawing.Size($W, $H)
@@ -2122,14 +2261,14 @@ function New-TrapList($Parent, $X, $Y, $W, $H, [int[]]$Widths) {
 }
 
 $trapCard = Create-Card $viewTrap (New-Object System.Drawing.Point(0, 4)) (New-Object System.Drawing.Size(644, 124))
-$trapTitle = New-TrapLabel $trapCard 12 10 9 $true '#94A3B8'
-$lblTrapState = New-TrapLabel $trapCard 12 26 13 $true '#94A3B8'
-$lblTrapDetail = New-TrapLabel $trapCard 12 56 9 $false '#94A3B8'
+$trapTitle = New-ViewLabel $trapCard 12 10 9 $true '#94A3B8'
+$lblTrapState = New-ViewLabel $trapCard 12 26 13 $true '#94A3B8'
+$lblTrapDetail = New-ViewLabel $trapCard 12 56 9 $false '#94A3B8'
 $lblTrapDetail.AutoSize = $false
 $lblTrapDetail.Size = New-Object System.Drawing.Size(284, 36)
-$btnTrapInstall = New-TrapButton $trapCard 304 56 '#3B82F6'
-$btnTrapRemove = New-TrapButton $trapCard 416 56 '#F87171'
-$btnTrapLog = New-TrapButton $trapCard 528 56 '#94A3B8'
+$btnTrapInstall = New-ViewButton $trapCard 304 56 '#3B82F6'
+$btnTrapRemove = New-ViewButton $trapCard 416 56 '#F87171'
+$btnTrapLog = New-ViewButton $trapCard 528 56 '#94A3B8'
 
 # Fotokapan preferences sit with the trap they configure. Changing command-line
 # recording takes effect at the next Install / Update.
@@ -2192,10 +2331,10 @@ $trapPageRecords.Visible = $false
 # Summary page: full-width diagnosis (advice texts can run to ~200 characters),
 # then the culprit table with the hour-of-day distribution beside it.
 $trapDiagCard = Create-Card $trapPageSummary (New-Object System.Drawing.Point(0, 0)) (New-Object System.Drawing.Size(644, 150))
-$trapDiagTitle = New-TrapLabel $trapDiagCard 12 8 9 $true '#94A3B8'
+$trapDiagTitle = New-ViewLabel $trapDiagCard 12 8 9 $true '#94A3B8'
 $lblTrapDiag = @()
 foreach ($i in 0..2) {
-    $l = New-TrapLabel $trapDiagCard 12 (28 + $i * 40) 8.5 $false '#CBD5E1'
+    $l = New-ViewLabel $trapDiagCard 12 (28 + $i * 40) 8.5 $false '#CBD5E1'
     $l.AutoSize = $false
     $l.Size = New-Object System.Drawing.Size(620, 38)
     $lblTrapDiag += $l
@@ -2203,11 +2342,11 @@ foreach ($i in 0..2) {
 Register-CardHover $trapDiagCard
 
 $trapTopCard = Create-Card $trapPageSummary (New-Object System.Drawing.Point(0, 156)) (New-Object System.Drawing.Size(644, 186))
-$trapTopTitle = New-TrapLabel $trapTopCard 12 8 9 $true '#94A3B8'
-$lvTrapTop = New-TrapList $trapTopCard 12 28 392 150 @(160, 60, 75, 80)
+$trapTopTitle = New-ViewLabel $trapTopCard 12 8 9 $true '#94A3B8'
+$lvTrapTop = New-ViewList $trapTopCard 12 28 392 150 @(160, 60, 75, 80)
 $lblTrapTopEmpty = New-EmptyState $trapTopCard 70 60
 $lblTrapTopEmpty.Width = 368
-$trapHoursTitle = New-TrapLabel $trapTopCard 416 8 9 $true '#94A3B8'
+$trapHoursTitle = New-ViewLabel $trapTopCard 416 8 9 $true '#94A3B8'
 $pnlTrapHours = New-Object System.Windows.Forms.Panel
 $pnlTrapHours.Location = New-Object System.Drawing.Point(416, 28)
 $pnlTrapHours.Size = New-Object System.Drawing.Size(216, 150)
@@ -2245,10 +2384,10 @@ Register-CardHover $trapTopCard
 
 # Records page: every spike of the last 7 days and the report export
 $trapRecentCard = Create-Card $trapPageRecords (New-Object System.Drawing.Point(0, 0)) (New-Object System.Drawing.Size(644, 342))
-$trapRecentTitle = New-TrapLabel $trapRecentCard 12 10 9 $true '#94A3B8'
-$btnTrapExport = New-TrapButton $trapRecentCard 512 4 '#3B82F6'
+$trapRecentTitle = New-ViewLabel $trapRecentCard 12 10 9 $true '#94A3B8'
+$btnTrapExport = New-ViewButton $trapRecentCard 512 4 '#3B82F6'
 $btnTrapExport.Size = New-Object System.Drawing.Size(120, 28)
-$lvTrapRecent = New-TrapList $trapRecentCard 12 38 620 296 @(110, 64, 56, 230, 140)
+$lvTrapRecent = New-ViewList $trapRecentCard 12 38 620 296 @(110, 64, 56, 230, 140)
 $lblTrapRecentEmpty = New-EmptyState $trapRecentCard 140 60
 Register-CardHover $trapRecentCard
 
@@ -2505,6 +2644,201 @@ function Invoke-TrapNotify {
 }
 #endregion
 
+#region 14c. Maintenance tools
+$toolsCard = Create-Card $viewTools ([Drawing.Point]::new(0,4)) ([Drawing.Size]::new(644,470))
+$toolsTitle = New-ViewLabel $toolsCard 12 10 9 $true '#94A3B8'
+$btnToolsDuplicates = New-ViewButton $toolsCard 12 34 '#60A5FA'
+$btnToolsApps = New-ViewButton $toolsCard 144 34 '#60A5FA'
+$btnToolsStartup = New-ViewButton $toolsCard 276 34 '#60A5FA'
+$btnToolsUpdates = New-ViewButton $toolsCard 408 34 '#60A5FA'
+$btnToolsCancel = New-ViewButton $toolsCard 540 34 '#FCA5A5'
+$btnToolsCancel.Width = 92
+$btnToolsCancel.Enabled = $false
+$toolsScanButtons = @($btnToolsDuplicates,$btnToolsApps,$btnToolsStartup,$btnToolsUpdates)
+$toolsKinds = @('Duplicates','Apps','Startup','Updates')
+for ($i = 0; $i -lt $toolsScanButtons.Count; $i++) {
+    $toolsScanButtons[$i].Width = 126
+    $toolsScanButtons[$i].Tag = $toolsKinds[$i]
+    $toolsScanButtons[$i].Add_Click({
+        param($sender, $e)
+        Start-ToolsScan $sender.Tag
+    })
+}
+$btnToolsCancel.Add_Click({
+    $script:Sync.CancelTools = $true
+    $btnToolsCancel.Enabled = $false
+    Update-ToolsStatus
+})
+
+$toolsStatus = New-ViewLabel $toolsCard 12 77 9 $false '#CBD5E1'
+$lvTools = New-ViewList $toolsCard 12 104 620 304 @(72,100,440)
+$lvTools.MultiSelect = $false
+$lvTools.ShowItemToolTips = $true
+$txtToolUpdates = [Windows.Forms.TextBox]::new()
+$txtToolUpdates.Location = $lvTools.Location
+$txtToolUpdates.Size = $lvTools.Size
+$txtToolUpdates.Multiline = $true
+$txtToolUpdates.ReadOnly = $true
+$txtToolUpdates.WordWrap = $false
+$txtToolUpdates.ScrollBars = [Windows.Forms.ScrollBars]::Both
+$txtToolUpdates.Font = [Drawing.Font]::new('Consolas',9)
+$txtToolUpdates.BackColor = $lvTools.BackColor
+$txtToolUpdates.ForeColor = $lvTools.ForeColor
+$txtToolUpdates.Visible = $false
+$toolsCard.Controls.Add($txtToolUpdates)
+
+$btnToolsCopyPath = New-ViewButton $toolsCard 540 424 '#94A3B8'
+$btnToolsCopyPath.Width = 92
+$btnToolsCopyPath.Enabled = $false
+$lvTools.Add_SelectedIndexChanged({
+    $btnToolsCopyPath.Enabled = ($script:LastToolsResult.Kind -eq 'Duplicates' -and $lvTools.SelectedItems.Count -eq 1)
+})
+$btnToolsCopyPath.Add_Click({
+    if ($script:LastToolsResult.Kind -ne 'Duplicates' -or $lvTools.SelectedItems.Count -ne 1) { return }
+    try { [Windows.Forms.Clipboard]::SetText([string]$lvTools.SelectedItems[0].Tag) }
+    catch { $toolsStatus.Text = T 'toolsCopyFailed' }
+})
+
+$btnToolsWinApps = New-ViewButton $toolsCard 12 424 '#94A3B8'
+$btnToolsWinStartup = New-ViewButton $toolsCard 180 424 '#94A3B8'
+$btnToolsWinUpdate = New-ViewButton $toolsCard 348 424 '#94A3B8'
+$toolsWindowsButtons = @($btnToolsWinApps,$btnToolsWinStartup,$btnToolsWinUpdate)
+$toolsWindowsPages = @('ms-settings:appsfeatures','ms-settings:startupapps','ms-settings:windowsupdate')
+for ($i = 0; $i -lt $toolsWindowsButtons.Count; $i++) {
+    $toolsWindowsButtons[$i].Width = 156
+    $toolsWindowsButtons[$i].Tag = $toolsWindowsPages[$i]
+    $toolsWindowsButtons[$i].Enabled = -not $script:TestMode
+    $toolsWindowsButtons[$i].Add_Click({
+        param($sender, $e)
+        if ($script:TestMode) { return }
+        try { Start-Process -FilePath ([string]$sender.Tag) -ErrorAction Stop }
+        catch { $toolsStatus.Text = T 'toolsSettingsFailed' }
+    })
+}
+
+function Select-AnalysisFolder {
+    if ($script:TestMode) { return $FixtureRoot }
+    $dialog = [Windows.Forms.FolderBrowserDialog]::new()
+    try {
+        $dialog.Description = T 'toolsPickFolder'
+        $dialog.ShowNewFolderButton = $false
+        $documents = [Environment]::GetFolderPath('MyDocuments')
+        if ($documents) { $dialog.SelectedPath = $documents }
+        if ($dialog.ShowDialog($form) -eq [Windows.Forms.DialogResult]::OK) { return $dialog.SelectedPath }
+    } finally { $dialog.Dispose() }
+}
+
+function Set-ToolsColumns([string]$Kind) {
+    $labels = switch ($Kind) {
+        'Apps' { 'toolsName','toolsVersion','toolsPublisher','toolsScope' }
+        'Startup' { 'toolsName','toolsSource','toolsScope' }
+        default { 'toolsGroup','toolsFile','colSize','colFolder' }
+    }
+    $widths = switch ($Kind) {
+        'Apps' { 252,96,164,95 }
+        'Startup' { 300,196,95 }
+        default { 56,180,78,292 }
+    }
+    $lvTools.Columns.Clear()
+    for ($i = 0; $i -lt $labels.Count; $i++) {
+        [void]$lvTools.Columns.Add((T $labels[$i]), $widths[$i])
+    }
+    Fit-ListColumns $lvTools
+}
+
+function Update-ToolsStatus {
+    $btnToolsCancel.Text = if ($script:Sync.CancelTools) { T 'toolsCancelling' } else { T 'toolsCancel' }
+    $btnToolsCancel.AccessibleName = $btnToolsCancel.Text
+    $r = $script:LastToolsResult
+    $toolsStatus.Text = if ($script:ToolsKind) { T 'toolsWorking' }
+        elseif (-not $r) { T 'toolsIdle' }
+        elseif ($r.Kind -eq 'Updates') {
+            switch ($r.UpdateState) {
+                'Available' { if ($r.Status -eq 'Success') { T 'toolsUpdateDone' } else { T 'toolsUpdateFailed' } }
+                'Unavailable' { T 'toolsUpdateAbsent' }
+                'Timeout' { T 'toolsUpdateTimed' }
+                default { T 'toolsUpdateFailed' }
+            }
+        }
+        elseif ($r.Cancelled) { (T 'toolsStopped') -f $r.Rows.Count }
+        elseif ($r.Status -eq 'Failed') { T 'toolsFailed' }
+        elseif ($r.Status -eq 'Partial') { (T 'toolsPartial') -f $r.Rows.Count,$r.Skipped }
+        else { (T 'toolsSuccess') -f $r.Rows.Count }
+}
+
+function Show-ToolsRows {
+    $r = $script:LastToolsResult
+    $kind = if ($script:ToolsKind) { $script:ToolsKind } elseif ($r) { $r.Kind }
+    $lvTools.Visible = ($kind -ne 'Updates')
+    $txtToolUpdates.Visible = ($kind -eq 'Updates')
+    $txtToolUpdates.Text = [string]$r.UpdateOutput
+    $btnToolsCopyPath.Enabled = $false
+    foreach ($button in $toolsScanButtons) {
+        $button.BackColor = if ($button.Tag -eq $kind) { [Drawing.ColorTranslator]::FromHtml('#1E3047') }
+            else { [Drawing.Color]::Transparent }
+    }
+    $lvTools.BeginUpdate()
+    try {
+        $lvTools.Items.Clear()
+        Set-ToolsColumns $kind
+        foreach ($row in $r.Rows) {
+            switch ($kind) {
+                'Apps' {
+                    $values = @($row.Name,$row.Version,$row.Publisher,(T ('tools' + $row.Scope)))
+                }
+                'Startup' {
+                    $source = if ($row.Source -eq 'Startup Folder') { T 'toolsStartupFolder' } else { $row.Source }
+                    $values = @($row.Name,$source,(T ('tools' + $row.Scope)))
+                }
+                default {
+                    $values = @($row.Group,[IO.Path]::GetFileName($row.Path),(Format-Bytes $row.Size),[IO.Path]::GetDirectoryName($row.Path))
+                }
+            }
+            $item = [Windows.Forms.ListViewItem]::new([string[]]$values)
+            if ($kind -eq 'Duplicates') { $item.Tag = $row.Path; $item.ToolTipText = $row.Path }
+            else { $item.ToolTipText = $row.Name }
+            [void]$lvTools.Items.Add($item)
+        }
+        Fit-ListColumns $lvTools
+    } finally { $lvTools.EndUpdate() }
+    Update-ToolsStatus
+}
+
+function Start-ToolsScan([string]$Kind) {
+    if ($script:Sync.Busy) { $toolsStatus.Text = T 'logBusy'; return }
+    $target = $null
+    if ($Kind -eq 'Duplicates') {
+        $target = Select-AnalysisFolder
+        if (-not $target) { return }
+    }
+    if ($script:Sync.Busy -or $script:ExitRequested) { return }
+    $script:LastToolsResult = $null
+    $script:ToolsKind = $Kind
+    $script:Sync.CancelTools = $false
+    foreach ($button in $toolsScanButtons) { $button.Enabled = $false }
+    $btnToolsCancel.Enabled = ($Kind -eq 'Duplicates')
+    Show-ToolsRows
+    try {
+        Start-EngineTask $script:ToolsTaskCode @{
+            Kind = $Kind; Target = $target; TestMode = $script:TestMode
+            LibraryDir = (Join-Path $PSScriptRoot 'lib')
+        }
+        Update-Status
+    } catch { Complete-ToolsScan @{ Kind = $Kind; Status = 'Failed'; Rows = @(); Skipped = 0 } }
+}
+
+function Complete-ToolsScan($Result) {
+    $script:LastToolsResult = $Result
+    $script:ToolsKind = $null
+    $script:Sync.CancelTools = $false
+    $script:Sync.Busy = $false
+    $btnToolsCancel.Enabled = $false
+    foreach ($button in $toolsScanButtons) { $button.Enabled = $true }
+    Show-ToolsRows
+    Update-Status
+}
+#endregion
+
 #region 15. System tray icon
 $notifyIcon = New-Object System.Windows.Forms.NotifyIcon
 $notifyIcon.Icon = $script:AppIcon
@@ -2721,10 +3055,21 @@ function Complete-Ram {
     Update-Status
 }
 
+function Update-DiskText {
+    $r = $script:LastDiskResult
+    $diskDesc.Text = if (-not $r) { T 'diskDesc' }
+        elseif ($r.Status -eq 'Success') { (T 'diskTarget') -f $r.Target }
+        elseif ($r.Status -eq 'Partial') { (T 'diskPartialTarget') -f $r.Target }
+        else { T 'diskIncomplete' }
+    $lblDiskEmpty.Text = if ($r -and $r.Status -ne 'Success') { T 'diskIncomplete' } else { T 'diskEmpty' }
+}
+
 function Complete-Disk {
     param($r)
     $script:Sync.DiskRunning = $false; $script:Sync.WalkInfo = $null
-    $diskDesc.Text = (T 'diskDesc')
+    $script:DiskTarget = $null
+    $script:LastDiskResult = $r
+    Update-DiskText
     $lvDisk.Items.Clear()
     foreach ($row in $r.Rows) {
         $name = [string]$row.Name
@@ -2738,9 +3083,10 @@ function Complete-Disk {
     Fit-ListColumns $lvDisk
     $lblDiskEmpty.Visible = ($lvDisk.Items.Count -eq 0)
     if ($r.Status -eq 'Success') { Write-Log ([string]::Format((T 'logDiskDone'), $r.Count)) 'success' }
-    else { $diskDesc.Text = T 'diskIncomplete'; $lblDiskEmpty.Text = T 'diskIncomplete'; Write-Log (T 'diskIncomplete') 'warn' }
+    else { Write-Log (T 'diskIncomplete') 'warn' }
     foreach ($issue in $r.Errors) { Write-Log $issue 'error' }
     $btnAnalyze.Enabled = $true
+    $btnDiskFolder.Enabled = $true
     $btnAnalyze.Text = (T 'btnAnalyze')
     $script:Sync.Busy = $false
     Update-Status
@@ -2884,7 +3230,15 @@ $pump.add_Tick({
                     $script:Sync.ScanResult = $null; $script:Sync.CleanResult = $null; $script:Sync.RamResult = $null; $script:Sync.DiskResult = $null
                     $btnOneClick.Enabled = $true; $btnOneClick.Text = (T 'btnOneClick')
                     $btnAnalyze.Enabled = $true; $btnAnalyze.Text = (T 'btnAnalyze')
+                    $btnDiskFolder.Enabled = $true
+                    if ($script:DiskTarget) {
+                        Complete-Disk @{ Target = $script:DiskTarget; Status = 'Failed'; Rows = @(); Errors = @() }
+                    }
+                    $script:Sync.ToolsResult = $null
                     Update-Status
+                }
+                if ($script:ToolsKind -and -not $script:Sync.ToolsResult -and $script:Tasks.Count -eq 0) {
+                    Complete-ToolsScan @{ Kind = $script:ToolsKind; Status = 'Failed'; Rows = @(); Skipped = 0 }
                 }
             } elseif (-not $t.TimedOut -and ([DateTime]::UtcNow - [DateTime]$script:Sync.Beat).TotalSeconds -gt 60) {
                 # Watchdog: workers post a progress beat to $Sync.Beat every
@@ -2921,6 +3275,7 @@ $pump.add_Tick({
         if ($script:Sync.CleanResult) { $r = $script:Sync.CleanResult; $script:Sync.CleanResult = $null; Complete-Clean $r }
         if ($script:Sync.RamResult)   { $r = $script:Sync.RamResult;   $script:Sync.RamResult = $null;   Complete-Ram $r }
         if ($script:Sync.DiskResult)  { $r = $script:Sync.DiskResult;  $script:Sync.DiskResult = $null;  Complete-Disk $r }
+        if ($script:Sync.ToolsResult -and $script:Tasks.Count -eq 0) { $r = $script:Sync.ToolsResult; $script:Sync.ToolsResult = $null; Complete-ToolsScan $r }
         }
         if ($script:ExitRequested -and $script:Tasks.Count -eq 0) { $form.Close() }
     } catch { Write-Log ([string]::Format((T 'logError'), $_.Exception.Message)) 'error' }
@@ -2944,6 +3299,7 @@ $btnOneClick.add_Click({
     if ($selected -contains 'wer') { $message += "`r`n" + (T 'warnWer') }
     if ($selected -contains 'wu') { $message += "`r`n" + (T 'warnWu') }
     if ($selected -contains 'devcache') { $message += "`r`n" + (T 'warnDevcache') }
+    if ($selected -contains 'aicache') { $message += "`r`n" + (T 'warnAicache') }
     $answer = [Windows.Forms.MessageBox]::Show($form, $message, 'OpenRelax', [Windows.Forms.MessageBoxButtons]::OKCancel, [Windows.Forms.MessageBoxIcon]::Warning, [Windows.Forms.MessageBoxDefaultButton]::Button2)
     if ($answer -ne [Windows.Forms.DialogResult]::OK) { return }
     $script:Sync.Busy = $true
@@ -2959,24 +3315,33 @@ $btnOneClick.add_Click({
     Start-EngineTask $script:CleanTaskCode @{ IsAdmin = $script:IsAdmin; Keys = $keys; Confirmed = $true; Headless = $false; TrimRam = $script:Settings.trimRam; ClearDns = $script:Settings.clearDns }
 })
 
-$btnAnalyze.add_Click({
-    if ($script:Sync.Busy) {
-        Write-Log (T 'logBusy') 'warn'
-        return
-    }
-    $script:Sync.Busy = $true
+function Start-DiskAnalysis([string]$Target) {
+    if ($script:Sync.Busy -or $script:ExitRequested) { Write-Log (T 'logBusy') 'warn'; return }
     $btnAnalyze.Enabled = $false
-    $btnAnalyze.Text = (T 'analyzing')
-    Update-Status
+    $btnDiskFolder.Enabled = $false
+    $script:DiskTarget = $Target
+    $btnAnalyze.Text = T 'analyzing'
     Write-Log (T 'logDiskStart') 'info'
-    $diskTarget = if ($script:TestMode) { $FixtureRoot } else { $env:USERPROFILE }
-    Start-EngineTask $script:DiskTaskCode @{ Target = $diskTarget }
+    try {
+        Start-EngineTask $script:DiskTaskCode @{ Target = $Target }
+        Update-Status
+    } catch {
+        Complete-Disk @{ Target = $Target; Status = 'Failed'; Rows = @(); Errors = @($_.Exception.Message) }
+    }
+}
+$btnAnalyze.add_Click({
+    $target = if ($script:TestMode) { $FixtureRoot } else { $env:USERPROFILE }
+    Start-DiskAnalysis $target
+})
+$btnDiskFolder.add_Click({
+    if ($script:Sync.Busy) { Write-Log (T 'logBusy') 'warn'; return }
+    $target = Select-AnalysisFolder
+    if ($target) { Start-DiskAnalysis $target }
 })
 #endregion
 
 #region 19. Localization apply
 function Apply-Language {
-    $lblDiskEmpty.Text = T 'diskEmpty'
     $lblTrapTopEmpty.Text = T 'trapEmpty'
     $lblTrapRecentEmpty.Text = T 'trapEmpty'
     if ($script:LastScanResult -and $script:LastScanResult.TotalSize -eq 0) {
@@ -3032,7 +3397,7 @@ function Apply-Language {
     $lblStatRunsName.Text = (T 'statRuns')
     $lblStatLastName.Text = (T 'statLast')
     $diskTitle.Text = (T 'diskTitle')
-    $diskDesc.Text = (T 'diskDesc')
+    Update-DiskText
     if ($btnAnalyze.Enabled) { $btnAnalyze.Text = (T 'btnAnalyze') }
     $lvDisk.Columns[0].Text = (T 'colFolder')
     $lvDisk.Columns[1].Text = (T 'colSize')
@@ -3041,6 +3406,24 @@ function Apply-Language {
     $miClean.Text = (T 'trayClean')
     $miExit.Text = (T 'trayExit')
     $btnNavTrap.Text = (T 'navTrap')
+    $btnNavTools.Text = T 'navTools'
+    $btnNavTools.AccessibleName = $btnNavTools.Text
+    $btnDiskFolder.Text = T 'btnDiskFolder'
+    $btnDiskFolder.AccessibleName = $btnDiskFolder.Text
+    $toolsTitle.Text = T 'toolsTitle'
+    $lvTools.AccessibleName = T 'toolsList'
+    $txtToolUpdates.AccessibleName = T 'toolsUpdateOutput'
+    $btnToolsCopyPath.Text = T 'toolsCopyPath'
+    $btnToolsCopyPath.AccessibleName = $btnToolsCopyPath.Text
+    for ($i = 0; $i -lt $toolsScanButtons.Count; $i++) {
+        $toolsScanButtons[$i].Text = T ('tools' + $toolsKinds[$i])
+        $toolsScanButtons[$i].AccessibleName = $toolsScanButtons[$i].Text
+    }
+    foreach ($entry in @(@($btnToolsWinApps,'toolsWinApps'), @($btnToolsWinStartup,'toolsWinStartup'), @($btnToolsWinUpdate,'toolsWinUpdate'))) {
+        $entry[0].Text = T $entry[1]
+        $entry[0].AccessibleName = $entry[0].Text
+    }
+    Show-ToolsRows
     $trapTitle.Text = (T 'trapTitle')
     $trapTopTitle.Text = (T 'trapTopTitle')
     $trapRecentTitle.Text = (T 'trapRecentTitle')
@@ -3155,6 +3538,7 @@ $form.add_FormClosing({
         $e.Cancel = $true
         if (-not $script:ExitRequested) { Write-Log (T 'logExitPending') 'warn' }
         $script:ExitRequested = $true
+        if ($script:ToolsKind -eq 'Duplicates') { $script:Sync.CancelTools = $true }
         $script:ReallyExit = $true
         return
     }
@@ -3257,20 +3641,30 @@ if ($VisualReportDir) {
     $script:VisualTimer.add_Tick({
         try {
             $index = [int][Math]::Floor($script:VisualStep / 2)
-            if ($index -ge 8) {
+            if ($index -ge 10) {
                 $script:VisualTimer.Stop()
-                @{ screenshots = 8; errors = @($script:VisualErrors) } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $VisualReportDir 'visual-report.json') -Encoding UTF8
+                @{ screenshots = 10; errors = @($script:VisualErrors) } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $VisualReportDir 'visual-report.json') -Encoding UTF8
                 $script:ReallyExit = $true
                 $form.Close()
                 return
             }
-            $language = if ($index -lt 4) { 'tr' } else { 'en' }
-            $view = @('dash','settings','disk','trap')[$index % 4]
+            $language = if ($index -lt 5) { 'tr' } else { 'en' }
+            $view = @('dash','settings','disk','trap','tools')[$index % 5]
             if (($script:VisualStep % 2) -eq 0) {
                 $script:Settings.language = $language
                 Apply-Language
                 Show-View $view
+                if ($view -eq 'tools') {
+                    if ($script:Sync.Busy) { return }
+                    $btnToolsDuplicates.PerformClick()
+                }
             } else {
+                if ($view -eq 'tools') {
+                    if ($script:ToolsKind) { return }
+                    if ($script:LastToolsResult.Kind -ne 'Duplicates' -or $lvTools.Items.Count -ne 2) {
+                        throw 'The duplicate scan did not populate the Tools view with the fixture pair.'
+                    }
+                }
                 $bmp = New-Object Drawing.Bitmap($form.Width, $form.Height)
                 $graphics = [Drawing.Graphics]::FromImage($bmp)
                 $hdc = $graphics.GetHdc()
@@ -3336,7 +3730,7 @@ if ($UiAcceptanceReportDir) {
             $checks += 'runtime-dpi-context'
             foreach ($language in 'tr','en') {
                 $script:Settings.language = $language; Apply-Language
-                foreach ($control in @($btnClose,$btnMin,$cmbLimit,$cmbLang,$logBox,$lvDisk,$lvTrapTop,$lvTrapRecent,$pnlTrapHours,$chkTrapNotify,$chkTrapCmd,$btnTrapExport,$btnTrapPageSummary,$btnTrapPageRecords)) {
+                foreach ($control in @($btnClose,$btnMin,$cmbLimit,$cmbLang,$logBox,$lvDisk,$lvTrapTop,$lvTrapRecent,$pnlTrapHours,$btnNavTools,$lvTools,$btnToolsDuplicates,$btnDiskFolder,$chkTrapNotify,$chkTrapCmd,$btnTrapExport,$btnTrapPageSummary,$btnTrapPageRecords)) {
                     $name = [string]$control.AccessibilityObject.Name
                     if ([string]::IsNullOrWhiteSpace($name) -or $name -ne $control.AccessibleName) { throw 'Accessible name missing or inconsistent.' }
                 }
