@@ -104,9 +104,10 @@ function Get-OpenRelaxInventory {
     param([Parameter(Mandatory)][ValidateSet('Apps','Startup')][string]$Kind)
 
     $result = Read-OpenRelaxInventoryRegistry -Kind $Kind
+    # Windows PowerShell 5.1 needs expressions to sort by hashtable keys.
     if ($Kind -eq 'Startup') {
         Read-OpenRelaxStartupFolders -Result $result
-        $rows = @($result.Rows | Sort-Object Name,Scope,Source)
+        $rows = @($result.Rows | Sort-Object { $_.Name }, { $_.Scope }, { $_.Source })
     } else {
         # Registry keys are case-insensitive. Match display data by exact value so
         # another product key or another side-by-side version remains a distinct row.
@@ -120,7 +121,7 @@ function Get-OpenRelaxInventory {
                 @{ Name = $entry.Name; Version = $version; Publisher = $publisher; Scope = $entry.Scope }
             }
         })
-        $rows = @($rows | Sort-Object Name,Scope,Version,Publisher)
+        $rows = @($rows | Sort-Object { $_.Name }, { $_.Scope }, { $_.Version }, { $_.Publisher })
     }
 
     $status = 'Success'

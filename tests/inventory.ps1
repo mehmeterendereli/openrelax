@@ -35,6 +35,8 @@ $script:RegistryFixture = @{
         @{ Key = 'VendorProduct'; Scope = 'Machine'; Name = 'Example'; Version = '2.0'; Publisher = 'Vendor'; SystemComponent = 0 }
         @{ Key = 'SecondProduct'; Scope = 'Machine'; Name = 'Example'; Version = '1.0'; Publisher = 'Vendor'; SystemComponent = 0 }
         @{ Key = 'VendorProduct'; Scope = 'User'; Name = 'Example'; Version = '1.0'; Publisher = 'Vendor'; SystemComponent = 0 }
+        @{ Key = 'ZebraProduct'; Scope = 'Machine'; Name = 'Zebra'; Version = '1.0'; Publisher = 'Vendor'; SystemComponent = 0 }
+        @{ Key = 'AlphaProduct'; Scope = 'Machine'; Name = 'Alpha'; Version = '1.0'; Publisher = 'Vendor'; SystemComponent = 0 }
         @{ Key = 'Hidden'; Scope = 'Machine'; Name = 'Hidden'; Version = ''; Publisher = ''; SystemComponent = 1 }
         @{ Key = 'Empty'; Scope = 'User'; Name = ' '; Version = ''; Publisher = ''; SystemComponent = 0 }
     ) }
@@ -56,7 +58,8 @@ function Test-OpenRelaxInventoryContracts([hashtable]$Workspace) {
 
     $apps = Get-OpenRelaxInventory -Kind Apps
     Assert-Inventory ($apps -is [hashtable] -and $apps.Status -eq 'Partial' -and $apps.Skipped -eq 1) 'A blocked source must produce a partial inventory.'
-    Assert-Inventory ($apps.Rows.Count -eq 4) 'Only identical same-key rows should be deduplicated. Hidden and nameless entries must be omitted.'
+    Assert-Inventory ($apps.Rows.Count -eq 6) 'Only identical same-key rows should be deduplicated. Hidden and nameless entries must be omitted.'
+    Assert-Inventory (($apps.Rows.Name -join ',') -ceq 'Alpha,Example,Example,Example,Example,Zebra') 'Apps must be sorted by display name.'
     Assert-Inventory (@($apps.Rows | Where-Object { $_.Version -eq '2.0' }).Count -eq 1) 'Same-name different versions must be retained.'
     Assert-Inventory (@($apps.Rows | Where-Object { $_.Scope -eq 'User' }).Count -eq 1) 'User and machine registrations must remain separate.'
     Assert-Inventory ((($apps.Rows[0].Keys | Sort-Object) -join ',') -ceq 'Name,Publisher,Scope,Version') 'Apps may only expose safe display metadata.'

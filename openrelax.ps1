@@ -295,7 +295,7 @@ $script:Strings = @{
         logStartupOff    = 'Windows başlangıcından kaldırıldı.'
         logTickError     = 'İzleme hatası: {0}'
         logStats         = 'Bugüne kadar toplam {0} temizlendi ({1} bakım).'
-        logCpuFail       = 'CPU sayacı başlatılamadı, CPU grafiği devre dışı.'
+        logCpuFail       = 'CPU ölçümü geçici olarak alınamadı. {0}'
         logElevateFail   = 'Yönetici olarak başlatma iptal edildi.'
     }
     en = @{
@@ -530,7 +530,7 @@ $script:Strings = @{
         logStartupOff    = 'Removed from Windows startup.'
         logTickError     = 'Monitor error: {0}'
         logStats         = '{0} cleaned so far across {1} maintenance runs.'
-        logCpuFail       = 'CPU counter could not start, CPU graph disabled.'
+        logCpuFail       = 'CPU usage is temporarily unavailable. {0}'
         logElevateFail   = 'Elevation was cancelled.'
     }
 }
@@ -1108,11 +1108,30 @@ if (-not ([System.Management.Automation.PSTypeName]'Win32Helper').Type) {
         [DllImport("kernel32.dll")]
         public static extern ulong GetTickCount64();
 
+        [DllImport("kernel32.dll")]
+        public static extern ushort GetActiveProcessorGroupCount();
+
+        [StructLayout(LayoutKind.Sequential)]
+        public struct CpuTimes {
+            public long Idle, Kernel, User;
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetSystemTimes(out long idle, out long kernel, out long user);
+
+        public static CpuTimes ReadSystemCpuTimes() {
+            CpuTimes times = new CpuTimes();
+            if (!GetSystemTimes(out times.Idle, out times.Kernel, out times.User)) {
+                throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+            }
+            return times;
+        }
+
         public static MEMORYSTATUSEX GetMemoryStatus() {
             MEMORYSTATUSEX memStatus = new MEMORYSTATUSEX();
             memStatus.Init();
-            GlobalMemoryStatusEx(ref memStatus);
-            return memStatus;
+            return GlobalMemoryStatusEx(ref memStatus) ? memStatus : default(MEMORYSTATUSEX);
         }
 
         [StructLayout(LayoutKind.Sequential)]
@@ -1170,9 +1189,8 @@ $script:Tasks = New-Object System.Collections.ArrayList
 
 # UI state
 $script:cpuHistory = [System.Collections.Generic.List[int]]::new()
-for ($i = 0; $i -lt 20; $i++) { $script:cpuHistory.Add(0) }
 $script:pulse = $false
-$script:ramLoad = 0
+$script:ramLoad = $null
 $script:TickCount = 0
 $script:TickErrorShown = $false
 $script:LastBoost = [DateTime]::MinValue
@@ -1514,7 +1532,7 @@ $ramDescLabel.Size = New-Object System.Drawing.Size(145, 30)
 $ramCard.Controls.Add($ramDescLabel)
 
 $ramDetailsLabel = New-Object System.Windows.Forms.Label
-$ramDetailsLabel.Text = "0.0 GB / 0.0 GB"
+$ramDetailsLabel.Text = '-'
 $ramDetailsLabel.Font = New-Object System.Drawing.Font("Segoe UI", 9, [System.Drawing.FontStyle]::Bold)
 $ramDetailsLabel.ForeColor = [System.Drawing.ColorTranslator]::FromHtml('#3B82F6')
 $ramDetailsLabel.Location = New-Object System.Drawing.Point(12, 65)
@@ -1522,7 +1540,7 @@ $ramDetailsLabel.Size = New-Object System.Drawing.Size(145, 20)
 $ramCard.Controls.Add($ramDetailsLabel)
 
 $ramPercentLabel = New-Object System.Windows.Forms.Label
-$ramPercentLabel.Text = "0%"
+$ramPercentLabel.Text = '-'
 $ramPercentLabel.Font = New-Object System.Drawing.Font("Segoe UI", 11.5, [System.Drawing.FontStyle]::Bold)
 $ramPercentLabel.ForeColor = [System.Drawing.ColorTranslator]::FromHtml('#F8FAFC')
 $ramPercentLabel.BackColor = [System.Drawing.Color]::Transparent
@@ -1567,7 +1585,7 @@ $cpuTitle.AutoSize = $true
 $cpuCard.Controls.Add($cpuTitle)
 
 $cpuPercentLabel = New-Object System.Windows.Forms.Label
-$cpuPercentLabel.Text = "0%"
+$cpuPercentLabel.Text = '-'
 $cpuPercentLabel.Font = New-Object System.Drawing.Font("Segoe UI", 15, [System.Drawing.FontStyle]::Bold)
 $cpuPercentLabel.ForeColor = [System.Drawing.ColorTranslator]::FromHtml('#8B5CF6')
 $cpuPercentLabel.Location = New-Object System.Drawing.Point(10, 32)
@@ -3452,35 +3470,69 @@ function Apply-Language {
 
 #region 20. Monitoring timer
 $script:cpuCounter = $null
-try {
-    $script:cpuCounter = New-Object System.Diagnostics.PerformanceCounter("Processor", "% Processor Time", "_Total")
-    [void]$script:cpuCounter.NextValue()
-} catch {
-    $script:cpuCounter = $null
+$script:PreviousCpuTimes = $null
+$script:CpuReadWarningShown = $false
+# GetSystemTimes covers only the calling thread's group on multi-group PCs.
+$script:UseSystemCpuTimes = ([Win32Helper]::GetActiveProcessorGroupCount() -eq 1)
+
+function Read-DashboardCpuPercent {
+    if ($script:UseSystemCpuTimes) {
+        $current = [Win32Helper]::ReadSystemCpuTimes()
+        $percent = Measure-SystemCpuPercent $script:PreviousCpuTimes $current
+        $script:PreviousCpuTimes = $current
+        return $percent
+    }
+
+    if (-not $script:cpuCounter) {
+        $script:cpuCounter = [Diagnostics.PerformanceCounter]::new('Processor Information', '% Processor Time', '_Total')
+        [void]$script:cpuCounter.NextValue()
+        return $null
+    }
+    return $script:cpuCounter.NextValue()
 }
 
-$timer = New-Object System.Windows.Forms.Timer
-$timer.Interval = 1000
-$timer.add_Tick({
+function Update-DashboardMonitor {
     try {
-        $memStatus = [Win32Helper]::GetMemoryStatus()
-        $totalGB = [Math]::Round($memStatus.ullTotalPhys / 1GB, 1)
-        $usedGB = [Math]::Round(($memStatus.ullTotalPhys - $memStatus.ullAvailPhys) / 1GB, 1)
-        $script:ramLoad = [int]$memStatus.dwMemoryLoad
+        try { $memStatus = [Win32Helper]::GetMemoryStatus() } catch { $memStatus = $null }
+        if ($null -ne $memStatus -and $memStatus.ullTotalPhys -gt 0 -and $memStatus.ullAvailPhys -le $memStatus.ullTotalPhys) {
+            $totalGB = [Math]::Round($memStatus.ullTotalPhys / 1GB, 1)
+            $usedGB = [Math]::Round(($memStatus.ullTotalPhys - $memStatus.ullAvailPhys) / 1GB, 1)
+            $script:ramLoad = [int]$memStatus.dwMemoryLoad
 
-        $ramPercentLabel.Text = "$($script:ramLoad)%"
-        $ramDetailsLabel.Text = "$usedGB GB / $totalGB GB"
+            $ramPercentLabel.Text = "$($script:ramLoad)%"
+            $ramDetailsLabel.Text = "$usedGB GB / $totalGB GB"
+        } else {
+            $script:ramLoad = $null
+            $ramPercentLabel.Text = '-'
+            $ramDetailsLabel.Text = '-'
+        }
         $ramCard.Invalidate()
 
-        if ($script:cpuCounter) {
-            $cpuVal = [Math]::Round($script:cpuCounter.NextValue())
-            if ($cpuVal -gt 100) { $cpuVal = 100 }
-            if ($cpuVal -lt 0) { $cpuVal = 0 }
+        $cpuVal = $null
+        try {
+            $cpuVal = Read-DashboardCpuPercent
+            $script:CpuReadWarningShown = $false
+        } catch {
+            $script:PreviousCpuTimes = $null
+            if ($script:cpuCounter) {
+                try { $script:cpuCounter.Dispose() } catch {}
+                $script:cpuCounter = $null
+            }
+            if (-not $script:CpuReadWarningShown) {
+                $script:CpuReadWarningShown = $true
+                Write-Log ((T 'logCpuFail') -f $_.Exception.Message) 'warn'
+            }
+        }
+        if ($null -eq $cpuVal -or [double]::IsNaN($cpuVal) -or [double]::IsInfinity($cpuVal)) {
+            $cpuPercentLabel.Text = '-'
+            $script:cpuHistory.Clear()
+        } else {
+            $cpuVal = [Math]::Round([Math]::Max(0, [Math]::Min(100, [double]$cpuVal)))
             $cpuPercentLabel.Text = "$cpuVal%"
             $script:cpuHistory.Add([int]$cpuVal)
             if ($script:cpuHistory.Count -gt 20) { $script:cpuHistory.RemoveAt(0) }
-            $cpuCard.Invalidate()
         }
+        $cpuCard.Invalidate()
 
         $uptime = [Win32Helper]::GetSystemUptime()
         $lblUptimeVal.Text = [string]::Format((T 'uptimeFmt'), $uptime.Days, $uptime.Hours, $uptime.Minutes)
@@ -3503,7 +3555,7 @@ $timer.add_Tick({
 
         # Auto-boost with cooldown (5 min) + hysteresis (re-arm 5 points below limit)
         $limitVal = [int]$script:Settings.autoBoostLimit
-        if ($script:Settings.autoBoost -and -not $script:ExitRequested) {
+        if ($script:Settings.autoBoost -and -not $script:ExitRequested -and $null -ne $script:ramLoad) {
             if ($script:ramLoad -ge $limitVal) {
                 $cooldownOk = ((Get-Date) - $script:LastBoost).TotalSeconds -ge 300
                 if ($script:BoostArmed -and $cooldownOk -and -not $script:Sync.Busy) {
@@ -3523,7 +3575,11 @@ $timer.add_Tick({
             Write-Log ([string]::Format((T 'logTickError'), $_.Exception.Message)) 'error'
         }
     }
-})
+}
+
+$timer = New-Object System.Windows.Forms.Timer
+$timer.Interval = 1000
+$timer.add_Tick({ Update-DashboardMonitor })
 #endregion
 
 #region 21. Form lifecycle
@@ -3561,7 +3617,6 @@ $form.add_Load({
     Write-Log (T 'logStart') 'info'
     if (@(Repair-IntegrationPaths).Count) { Write-Log (T 'logPathRepaired') 'success' }
     if (-not $script:SettingsValid -and $settingsDocument.Exists) { Write-Log ('Settings were rejected; safe defaults are active: ' + $script:SettingsError) 'error' }
-    if (-not $script:cpuCounter) { Write-Log (T 'logCpuFail') 'warn' }
 
     if ($script:IsAdmin) {
         Write-Log (T 'logAdminOn') 'success'
@@ -3688,11 +3743,26 @@ if ($UiAcceptanceReportDir) {
     $script:UiProbeTimer = [Windows.Forms.Timer]::new()
     $script:UiProbeTimer.Interval = 250
     $script:UiProbeTimer.add_Tick({
-        if ($script:Sync.Busy -or $script:Tasks.Count) { return }
+        if ($script:Sync.Busy -or $script:Tasks.Count -or $script:TickCount -lt 3) { return }
         $script:UiProbeTimer.Stop()
         $errors = @(); $checks = @(); $dpi = $null
         $originalSize = $form.Size; $originalLanguage = $script:Settings.language
         try {
+            if ($script:cpuHistory.Count -lt 2 -or $cpuPercentLabel.Text -notmatch '^\d{1,3}%$' -or
+                $ramPercentLabel.Text -notmatch '^\d{1,3}%$' -or $lblUptimeVal.Text -eq '-' -or
+                $lblProcVal.Text -notmatch '^[1-9]\d*$') { throw 'Live dashboard readings did not populate.' }
+            $checks += 'live-dashboard-metrics'
+            $cpuReader = ${function:Read-DashboardCpuPercent}
+            try {
+                ${function:Read-DashboardCpuPercent} = { throw 'CPU read failure injected by the UI fixture.' }
+                $lblUptimeVal.Text = '-'
+                $lblProcVal.Text = '-'
+                1..3 | ForEach-Object { Update-DashboardMonitor }
+                if ($cpuPercentLabel.Text -ne '-' -or $script:cpuHistory.Count -ne 0 -or
+                    $ramPercentLabel.Text -notmatch '^\d{1,3}%$' -or $lblUptimeVal.Text -eq '-' -or
+                    $lblProcVal.Text -notmatch '^[1-9]\d*$') { throw 'A CPU read failure interrupted the dashboard or showed a false reading.' }
+            } finally { ${function:Read-DashboardCpuPercent} = $cpuReader }
+            $checks += 'cpu-failure-isolation'
             Show-View 'settings'
             $form.Activate()
             $expected = @($chkTray,$chkStartup,$chkWeekly,$chkRam,$chkDns,$cmbLang)
@@ -3766,7 +3836,7 @@ if ($UiAcceptanceReportDir) {
         finally {
             $script:Settings.language = $originalLanguage; Apply-Language
             $form.Size = $originalSize; $form.AutoScrollPosition = [Drawing.Point]::Empty
-            @{ passed = ($errors.Count -eq 0 -and $checks.Count -eq 6); checks = @($checks); errors = @($errors); dpi = $dpi; boundary = 'Native control API; no physical keyboard, Narrator speech or monitor DPI transition.' } |
+            @{ passed = ($errors.Count -eq 0 -and $checks.Count -eq 8); checks = @($checks); errors = @($errors); dpi = $dpi; boundary = 'Native control API; no physical keyboard, Narrator speech or monitor DPI transition.' } |
                 ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $UiAcceptanceReportDir 'ui-report.json') -Encoding UTF8
             $script:ReallyExit = $true; $form.Close()
         }

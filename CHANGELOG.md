@@ -10,6 +10,8 @@
 - **First-run language.** Without a settings file OpenRelax starts in Turkish on a Turkish Windows display language and in English otherwise (it was always Turkish). Saved settings keep their language.
 
 ### Fixed
+- **Dashboard readings.** CPU sampling retries after a failed read. Memory, uptime and process counts continue to update during CPU sampling failures. Missing CPU or memory readings show a dash.
+- **Inventory order.** Installed apps and startup entries are sorted by name in Windows PowerShell 5.1.
 - The sampler unit test no longer fails when a process such as `System` or `vmmemWSL` outranks the test's own CPU burner; it now looks for its own PID among the recorded culprits.
 - CI names the verified source archive after `$script:AppVersion` instead of a hard-coded `2.4.0`.
 - Stale documentation: 2.4.0 status in `PLAN.md`, opt-in masked command lines in `CONTRIBUTING.md`, the removed SYSTEM task in `SECURITY.md`, five worker texts.

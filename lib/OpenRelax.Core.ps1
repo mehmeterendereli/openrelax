@@ -1,4 +1,16 @@
 ﻿# Pure settings, path guards and shared maintenance orchestration. Windows PowerShell 5.1.
+function Measure-SystemCpuPercent($Previous, $Current) {
+    if ($null -eq $Previous) { return $null }
+
+    # GetSystemTimes includes idle time in its kernel total.
+    $idle = $Current.Idle - $Previous.Idle
+    $kernel = $Current.Kernel - $Previous.Kernel
+    $user = $Current.User - $Previous.User
+    $total = $kernel + $user
+    if ($idle -lt 0 -or $kernel -lt $idle -or $user -lt 0 -or $total -le 0) { return $null }
+    return 100.0 * ($total - $idle) / $total
+}
+
 function Get-DefaultSettings {
     # A first run speaks Turkish on a Turkish Windows display language, English otherwise.
     $language = 'en'

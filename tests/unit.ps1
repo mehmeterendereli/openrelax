@@ -16,6 +16,17 @@ function Case([string]$Name,[scriptblock]$Action) {
 }
 . ([scriptblock]::Create((Get-TestFunctionSource @('Test-PathWithin','Assert-NoReparseAncestors','Assert-CleanupPath','Invoke-JunkWalk'))))
 
+Case 'dashboard CPU usage excludes idle time and waits for a valid sample pair' {
+    $first = @{ Idle = 100; Kernel = 200; User = 50 }
+    $second = @{ Idle = 160; Kernel = 280; User = 70 }
+    $idle = @{ Idle = 260; Kernel = 380; User = 70 }
+    Assert-True ($null -eq (Measure-SystemCpuPercent $null $first)) 'A CPU reading was fabricated for the first sample.'
+    Assert-True ((Measure-SystemCpuPercent $first $second) -eq 40) 'Idle time was not subtracted from the total.'
+    Assert-True ((Measure-SystemCpuPercent $second $idle) -eq 0) 'A genuinely idle CPU was not reported as zero.'
+    Assert-True ($null -eq (Measure-SystemCpuPercent $second $second)) 'A sample without elapsed CPU time was accepted.'
+    Assert-True ($null -eq (Measure-SystemCpuPercent $second $first)) 'Reset CPU counters were accepted as a measurement.'
+}
+
 #region Engine walker
 $tree = Join-Path $Work 'tree'; $outside = Join-Path $Work 'outside'; $link = Join-Path $tree 'link'
 $old = (Get-Date).AddDays(-2)
