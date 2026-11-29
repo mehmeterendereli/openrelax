@@ -80,9 +80,8 @@ try {
     Write-Host 'Duplicate scan fixtures passed: content and chunk boundaries, hardlinks, junctions, offline files, locked files, invalid roots, cancellation and budget. 0 failed.'
 } finally {
     if ($lock) { $lock.Dispose() }
+    # The parent verifier may retain fixture files and then clean the whole tree.
+    if (Test-Path -LiteralPath $junction) { [IO.Directory]::Delete($junction) }
     if ($KeepArtifacts) { Write-Host "Artifacts: $($workspace.Path)" }
-    else {
-        if (Test-Path -LiteralPath $junction) { [IO.Directory]::Delete($junction) }
-        Remove-TestWorkspace $workspace
-    }
+    else { Remove-TestWorkspace $workspace }
 }
