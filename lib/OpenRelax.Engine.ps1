@@ -13,6 +13,30 @@ function Format-Bytes {
     }
 }
 
+# Only use the Chromium cache leaves of known desktop app data directories.
+# A package's LocalCache directory can also contain account and workspace data.
+function Get-AiCacheTargets {
+    param([string]$LocalAppData, [string]$RoamingAppData)
+    $roots = @(
+        (Join-Path $RoamingAppData 'Cursor'),
+        (Join-Path $RoamingAppData 'Claude'),
+        (Join-Path $LocalAppData 'Claude-Data\claude_pzs8sxrjxfjjc'),
+        (Join-Path $LocalAppData 'Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Roaming\Codex')
+    )
+    foreach ($root in $roots) {
+        if (-not [IO.Directory]::Exists($root)) { continue }
+        try { Assert-CleanupPath $root $root }
+        catch { continue }
+        foreach ($leaf in 'Cache','Code Cache','GPUCache') {
+            $path = Join-Path $root $leaf
+            if (-not [IO.Directory]::Exists($path)) { continue }
+            try { Assert-CleanupPath $path $root }
+            catch { continue }
+            @{ Path = $path; Admin = $false; MinAgeHours = 24; ApprovedRoot = $path }
+        }
+    }
+}
+
 # Categories of cleanable locations. Each path carries an Admin flag; admin-only
 # paths are skipped entirely when not elevated. Deliberately NOT cleaned:
 # Windows\Prefetch (speeds up app launches), Windows\Logs and Panther (needed
@@ -20,7 +44,7 @@ function Format-Bytes {
 function Get-JunkCategories {
     if ($env:OPENRELAX_FIXTURE_ROOT) {
         $cats = @()
-        foreach ($key in 'temp','browser','discord','shader','wer','wu','gpusetup','devcache') {
+        foreach ($key in 'temp','browser','discord','shader','wer','wu','gpusetup','devcache','aicache') {
             $cats += @{ Key = $key; Paths = @(@{ Path = (Join-Path $env:OPENRELAX_FIXTURE_ROOT $key); Admin = ($key -in @('wer','wu','gpusetup')); MinAgeHours = 24 }) }
         }
         $cats += @{ Key = 'recycle'; Paths = @() }
@@ -142,6 +166,10 @@ function Get-JunkCategories {
     }
     $cats += @{ Key = 'devcache'; Paths = $p }
 
+    $localAppData = [Environment]::GetFolderPath('LocalApplicationData')
+    $roamingAppData = [Environment]::GetFolderPath('ApplicationData')
+    $cats += @{ Key = 'aicache'; Paths = @(Get-AiCacheTargets -LocalAppData $localAppData -RoamingAppData $roamingAppData) }
+
     # Recycle Bin (handled specially via Shell COM / Clear-RecycleBin)
     $cats += @{ Key = 'recycle'; Paths = @() }
 
@@ -180,8 +208,9 @@ function Invoke-JunkWalk {
     }
     if (-not $Root -or -not [IO.Directory]::Exists($Root)) { return $r }
     if (-not $Remove) { Assert-NoReparseAncestors $Root }
-    $rootFull = [IO.Path]::GetFullPath($Root).TrimEnd('\')
-    $rootPrefix = $rootFull + '\'
+    $rootFull = [IO.Path]::GetFullPath($Root)
+    if ($rootFull.Length -gt [IO.Path]::GetPathRoot($rootFull).Length) { $rootFull = $rootFull.TrimEnd('\') }
+    $rootPrefix = $rootFull.TrimEnd('\') + '\'
     $sync = Get-Variable -Name Sync -ValueOnly -ErrorAction SilentlyContinue
     $clock = [Diagnostics.Stopwatch]::StartNew()
     $nextBeat = [long]0; $sentCount = [long]0; $sentSize = [long]0; $n = 0
@@ -203,7 +232,7 @@ function Invoke-JunkWalk {
                 $sentCount = $r.Count; $sentSize = $r.Size
             }
         }
-        if ($Remove) {
+        if ($Remove -or $ByTopFolder) {
             # A folder replaced by a junction after it was queued must not be entered.
             $swapped = $false
             $current = $dir

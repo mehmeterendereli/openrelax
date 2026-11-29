@@ -130,6 +130,33 @@ Existing valid 2.1/2.2 settings retain their categories and statistics; new
 RAM/DNS, developer-cache and command-line options default off. An invalid file is not silently replaced by AutoClean; review and save
 preferences in the GUI to recover it.
 
+## Maintenance tools
+
+The **Tools** tab scans a selected local folder for files with matching
+contents. It groups candidates by size, verifies them with SHA-256, and
+counts hard-linked paths to the same file only once. This is a read-only scan
+with Stop and an explicit incomplete-result status. It skips reparse points,
+cloud placeholders, and files it cannot read. The **Disk** tab also lets you
+choose a local folder for the existing space analysis. Select a result and use
+**Copy Path** to copy its full file path.
+
+**Installed Apps** shows visible desktop-app registrations for the current
+user and computer, including 32-bit and 64-bit entries. **Startup Items**
+lists Run and RunOnce registrations and shortcuts in both Startup folders.
+It does not determine enabled state or enumerate services and scheduled tasks.
+Use the Windows Settings buttons to uninstall apps, change startup settings,
+or review Windows and optional driver updates. **App Updates** shows a preview
+from the configured WinGet source named `winget` (Microsoft's repository by
+default) when App Installer is available. WinGet contacts its source to check
+for updates, and previews have a 45-second limit. OpenRelax displays the output and
+leaves updates to the user.
+
+**AI App Caches** is an opt-in **Settings** category. OpenRelax scans known
+regenerable cache folders for Cursor, Claude Desktop and ChatGPT/Codex Desktop.
+Only files left untouched for at least 24 hours are eligible. App profiles,
+chat histories, sessions, model stores and workspaces are outside these rules.
+The category is available only in confirmed interactive maintenance.
+
 ## Fotokapan CPU spike recorder
 
 Fotokapan runs **inside OpenRelax** while it is open, in the tray included. It
@@ -175,7 +202,7 @@ every recorded diagnostic detail anonymous.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\verify.ps1
-# Interactive desktop: capture all four real pages in TR and EN
+# Interactive desktop: capture all five real pages in TR and EN
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\visual-smoke.ps1
 # Native focus, accessible controls and small-viewport reachability
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\ui-smoke.ps1
@@ -187,7 +214,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\run-all.ps1
 selection, Fotokapan recorder helpers and legacy-log migration, diagnosis,
 report and notification rules.
 
-CI parses every PowerShell source/test and all five worker scripts, runs
+CI parses every PowerShell source/test and all six worker scripts, runs
 deterministic safety contracts and starts real isolated SelfTest/AutoClean
 processes over small synthetic fixtures. It verifies refusal on corrupt
 settings, unchanged state during SelfTest and actual deletion/count/statistics.

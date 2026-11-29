@@ -19,7 +19,7 @@ param(
     [switch]$NoStartup
 )
 $ErrorActionPreference = 'Stop'
-$required = @('openrelax.ps1', 'launch.bat', 'lib\OpenRelax.Core.ps1', 'lib\OpenRelax.Engine.ps1', 'lib\OpenRelax.Trap.ps1', 'lib\OpenRelax.Sampler.ps1', 'docs\openrelax.ico')
+$required = @('openrelax.ps1', 'launch.bat', 'lib\OpenRelax.Core.ps1', 'lib\OpenRelax.Engine.ps1', 'lib\OpenRelax.Trap.ps1', 'lib\OpenRelax.Sampler.ps1','lib\OpenRelax.Duplicates.ps1','lib\OpenRelax.Inventory.ps1', 'docs\openrelax.ico')
 $marker = '.openrelax-install'
 function Write-Step([string]$Text) { Write-Host ('[OpenRelax] ' + $Text) }
 # Deletes an earlier install's entry. A junction or symlink is removed as a

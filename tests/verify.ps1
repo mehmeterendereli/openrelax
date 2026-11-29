@@ -17,8 +17,9 @@ try {
         if ($source.Name -eq 'openrelax.ps1') { $appAst = $ast }
     }
     $workers = @{}
-    foreach ($name in 'ScanTaskCode','CleanTaskCode','RamTaskCode','DiskTaskCode','TrapSamplerCode') {
+    foreach ($name in 'ScanTaskCode','CleanTaskCode','RamTaskCode','DiskTaskCode','ToolsTaskCode','TrapSamplerCode') {
         $assignment = $appAst.Find({param($n) $n -is [Management.Automation.Language.AssignmentStatementAst] -and $n.Left.Extent.Text -eq ('$script:' + $name)},$true)
+        Assert ($null -ne $assignment) "Worker assignment missing: $name"
         $literal = $assignment.Right.Find({param($n) $n -is [Management.Automation.Language.StringConstantExpressionAst]},$true)
         Assert ($null -ne $literal) "Worker source missing: $name"
         $tokens = $null; $errors = $null
@@ -26,9 +27,9 @@ try {
         Assert ($errors.Count -eq 0) "Worker parser errors: $name"
         $workers[$name] = $literal.Value
     }
-    Write-Host "Parser OK: $($sources.Count) source/test files and 5 workers."
+    Write-Host "Parser OK: $($sources.Count) source/test files and 6 workers."
     # Bounded children run pure contracts/unit cases and small owned synthetic file fixtures.
-    foreach ($suite in @(@('safety-contracts.ps1','contracts','Safety contracts',120),@('unit.ps1','unit','Unit tests',240),@('install-contract.ps1','install','Install contracts',300))) {
+    foreach ($suite in @(@('safety-contracts.ps1','contracts','Safety contracts',120),@('unit.ps1','unit','Unit tests',240),@('duplicates.ps1','duplicates','Duplicate scanner',90),@('inventory.ps1','inventory','Application inventory',90),@('install-contract.ps1','install','Install contracts',300))) {
         $contractInfo = [Diagnostics.ProcessStartInfo]::new()
         $contractInfo.FileName = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
         $contractInfo.Arguments = '-NoProfile -ExecutionPolicy Bypass -File "' + (Join-Path $PSScriptRoot $suite[0]) + '" -Work "' + (Join-Path $Work $suite[1]) + '" -KeepArtifacts'

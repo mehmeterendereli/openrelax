@@ -45,7 +45,7 @@ Case 'a verified release zip installs the application files' {
     $dest = Join-Path $Work 'dest-good'
     $r = Invoke-Installer $good $goodSums $dest
     Assert-True ($r.ExitCode -eq 0) ('Installer failed: ' + $r.Stderr + $r.Stdout)
-    foreach ($file in 'openrelax.ps1','launch.bat','lib\OpenRelax.Core.ps1','lib\OpenRelax.Engine.ps1','lib\OpenRelax.Trap.ps1','lib\OpenRelax.Sampler.ps1','docs\openrelax.ico') {
+    foreach ($file in 'openrelax.ps1','launch.bat','lib\OpenRelax.Core.ps1','lib\OpenRelax.Engine.ps1','lib\OpenRelax.Trap.ps1','lib\OpenRelax.Sampler.ps1','lib\OpenRelax.Duplicates.ps1','lib\OpenRelax.Inventory.ps1','docs\openrelax.ico') {
         Assert-True (Test-Path -LiteralPath (Join-Path $dest $file)) "Missing after install: $file"
     }
     Assert-True (Test-Path -LiteralPath (Join-Path $dest '.openrelax-install')) 'The install marker is missing.'

@@ -17,7 +17,7 @@ $engineNames = @('ConvertTo-DefenderTop','Test-PathWithin','Assert-NoReparseAnce
 
 Case 'safe defaults and strict settings types' {
     $defaults = Get-DefaultSettings
-    foreach ($key in 'recycle','wu','shader','wer','gpusetup','devcache') { Assert-True (-not $defaults.categories[$key]) "Unsafe default: $key" }
+    foreach ($key in 'recycle','wu','shader','wer','gpusetup','devcache','aicache') { Assert-True ($defaults.categories.ContainsKey($key) -and $defaults.categories[$key] -eq $false) "Missing or unsafe default: $key" }
     Assert-True (-not $defaults.trapRecordCommandLines) 'Command-line recording is on by default.'
     Assert-True ($defaults.trapNotify -eq $true) 'Spike notifications are off by default.'
     Assert-True ($defaults.trapEnabled -eq $true) 'The embedded spike recorder is off by default.'
@@ -36,6 +36,7 @@ Case 'safe defaults and strict settings types' {
     $legacy = Get-DefaultSettings; $legacy.Remove('schemaVersion'); $legacy.Remove('trimRam'); $legacy.Remove('clearDns'); Write-SettingsAtomic $legacy $path
     $loaded = Read-SettingsDocument $path; Assert-True ($loaded.Valid -and -not $loaded.Settings.trimRam -and -not $loaded.Settings.clearDns) 'Legacy migration changed opt-in defaults.'
     $defaults = Get-DefaultSettings; $defaults.categories.devcache = 'false'; Write-SettingsAtomic $defaults $path; Assert-True (-not (Read-SettingsDocument $path).Valid) 'String devcache accepted.'
+    $defaults = Get-DefaultSettings; $defaults.categories.aicache = 'false'; Write-SettingsAtomic $defaults $path; Assert-True (-not (Read-SettingsDocument $path).Valid) 'String aicache accepted.'
     foreach ($key in 'trapNotify','trapRecordCommandLines','trapEnabled') { $defaults = Get-DefaultSettings; $defaults[$key] = 1; Write-SettingsAtomic $defaults $path; Assert-True (-not (Read-SettingsDocument $path).Valid) "Non-boolean $key accepted." }
     $defaults = Get-DefaultSettings; $defaults.categories.Remove('recycle')
     Write-SettingsAtomic $defaults $path
@@ -51,6 +52,7 @@ Case 'a 2.2.1 settings file migrates with preferences and statistics' {
     Assert-True ($loaded.Settings.autoBoostLimit -eq 80 -and $loaded.Settings.autoBoost -and $loaded.Settings.runAtStartup) 'Preferences were lost.'
     Assert-True ($loaded.Settings.stats.totalCleanedBytes -eq 9421688750 -and $loaded.Settings.stats.totalRuns -eq 14) 'Statistics were lost.'
     Assert-True ($loaded.Settings.categories.recycle -eq $true -and $loaded.Settings.categories.devcache -eq $false) 'Category choices were changed.'
+    Assert-True ($loaded.Settings.categories.aicache -eq $false) 'AI cache cleanup must default off for existing settings.'
     Assert-True ($loaded.Settings.trapNotify -eq $true -and $loaded.Settings.trapRecordCommandLines -eq $false -and $loaded.Settings.trapEnabled -eq $true) 'Fotokapan preferences were changed.'
 }
 Case 'atomic save preserves the old file after replace failure' {
@@ -237,14 +239,14 @@ Case 'interactive confirmation and opt-in RAM/DNS are enforced' {
 }
 Case 'headless maintenance skips interactive-only categories and propagates errors' {
     $script:RemoveCalls = 0
-    function Get-JunkCategories { return , @(@{ Key = 'recycle'; Paths = @() },@{ Key = 'wu'; Paths = @() },@{ Key = 'devcache'; Paths = @() },@{ Key = 'temp'; Paths = @() }) }
+    function Get-JunkCategories { return , @(@{ Key = 'recycle'; Paths = @() },@{ Key = 'wu'; Paths = @() },@{ Key = 'devcache'; Paths = @() },@{ Key = 'aicache'; Paths = @() },@{ Key = 'temp'; Paths = @() }) }
     function Clear-RecycleBin { throw 'Unexpected recycle operation.' }
     function Invoke-WindowsUpdateCacheCleanup { throw 'Unexpected service operation.' }
     function Remove-JunkPaths { param($Paths,[bool]$IsAdmin) $script:RemoveCalls++; throw 'simulated file error' }
     $script:RemoveCalls = 0
-    $result = Invoke-Maintenance @{ Keys = @('recycle','wu','devcache','temp'); Headless = $true }
-    Assert-True ($script:RemoveCalls -eq 1 -and $result.Errors[0] -match 'simulated file error') 'Maintenance failed for an unrelated reason or cleaned developer caches headless.'
-    Assert-True ($result.Status -eq 'Failed' -and $result.Skipped -eq 3 -and $result.Errors.Count -eq 1) 'Headless failure hidden.'
+    $result = Invoke-Maintenance @{ Keys = @('recycle','wu','devcache','aicache','temp'); Headless = $true }
+    Assert-True ($script:RemoveCalls -eq 1 -and $result.Errors[0] -match 'simulated file error') 'Maintenance failed for an unrelated reason or cleaned opt-in caches headless.'
+    Assert-True ($result.Status -eq 'Failed' -and $result.Skipped -eq 4 -and $result.Errors.Count -eq 1) 'Headless failure hidden.'
 }
 Case 'Windows Update restores states and refuses stop/restart failures' {
     foreach ($scenario in 'normal','stopped','stop-first','stop-second','delete','restart','non-admin','paused','pending','stop-noop','stop-after-change','restart-noop') {

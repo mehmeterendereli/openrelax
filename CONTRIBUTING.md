@@ -10,13 +10,13 @@ Keep contributions focused on a concrete behaviour and acceptance criterion.
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\verify.ps1
 ```
 
-This parses all source/tests and five worker texts, runs strict synthetic
+This parses all source/tests and six worker texts, runs strict synthetic
 contracts and the real isolated SelfTest/AutoClean paths. The test creates a
 new owned workspace and refuses existing `-Work` directories. Use
 `-Work C:\your-test-root\new-directory -KeepArtifacts` to retain evidence.
 Do not point tests at a personal profile or production data.
 
-For visible changes run `tests\visual-smoke.ps1` and inspect all eight TR/EN
+For visible changes run `tests\visual-smoke.ps1` and inspect all ten TR/EN
 images. `tests\gui-stress.ps1 -Cycles 30 -Launches 2` checks real handlers,
 background scans and bounded resource growth. These are local desktop checks.
 Run `tests\exit-smoke.ps1` for lifecycle changes; the real GUI must defer exit

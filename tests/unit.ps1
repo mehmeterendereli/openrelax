@@ -16,6 +16,17 @@ function Case([string]$Name,[scriptblock]$Action) {
 }
 . ([scriptblock]::Create((Get-TestFunctionSource @('Test-PathWithin','Assert-NoReparseAncestors','Assert-CleanupPath','Invoke-JunkWalk'))))
 
+Case 'dashboard CPU usage excludes idle time and waits for a valid sample pair' {
+    $first = @{ Idle = 100; Kernel = 200; User = 50 }
+    $second = @{ Idle = 160; Kernel = 280; User = 70 }
+    $idle = @{ Idle = 260; Kernel = 380; User = 70 }
+    Assert-True ($null -eq (Measure-SystemCpuPercent $null $first)) 'A CPU reading was fabricated for the first sample.'
+    Assert-True ((Measure-SystemCpuPercent $first $second) -eq 40) 'Idle time was not subtracted from the total.'
+    Assert-True ((Measure-SystemCpuPercent $second $idle) -eq 0) 'A genuinely idle CPU was not reported as zero.'
+    Assert-True ($null -eq (Measure-SystemCpuPercent $second $second)) 'A sample without elapsed CPU time was accepted.'
+    Assert-True ($null -eq (Measure-SystemCpuPercent $second $first)) 'Reset CPU counters were accepted as a measurement.'
+}
+
 #region Engine walker
 $tree = Join-Path $Work 'tree'; $outside = Join-Path $Work 'outside'; $link = Join-Path $tree 'link'
 $old = (Get-Date).AddDays(-2)
@@ -86,11 +97,11 @@ if (Test-Path -LiteralPath $link) { [IO.Directory]::Delete($link) }
 #endregion
 
 #region Categories
-. ([scriptblock]::Create((Get-TestFunctionSource @('Get-JunkCategories'))))
-Case 'devcache category exists before recycle' {
+. ([scriptblock]::Create((Get-TestFunctionSource @('Get-AiCacheTargets','Get-JunkCategories','Remove-JunkPaths'))))
+Case 'AI cache category follows developer cache' {
     $keys = @((Get-JunkCategories) | ForEach-Object { $_.Key })
     Assert-True ($keys -contains 'devcache') 'The devcache category is missing.'
-    Assert-True ($keys[$keys.Count - 1] -eq 'recycle' -and $keys[$keys.Count - 2] -eq 'devcache') ('Unexpected order: ' + ($keys -join ','))
+    Assert-True (($keys[-3..-1] -join ',') -eq 'devcache,aicache,recycle') ('Unexpected order: ' + ($keys -join ','))
 }
 Case 'devcache paths are user-level, existing and under the 24 h rule' {
     $dev = @((Get-JunkCategories) | Where-Object { $_.Key -eq 'devcache' })[0]
@@ -100,6 +111,44 @@ Case 'devcache paths are user-level, existing and under the 24 h rule' {
         Assert-True (-not $target.Admin -and $target.MinAgeHours -eq 24 -and $target.ApprovedRoot -eq $target.Path) "Unsafe target: $($target.Path)"
         Assert-True ($target.Path.StartsWith($local + '\', [StringComparison]::OrdinalIgnoreCase)) "Target outside LocalAppData: $($target.Path)"
     }
+}
+Case 'AI cache targets preserve recent files, sessions, models and linked folders' {
+    $local = Join-Path $Work 'ai-local'
+    $roaming = Join-Path $Work 'ai-roaming'
+    $cursor = Join-Path $roaming 'Cursor'
+    $codex = Join-Path $local 'Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Roaming\Codex'
+    $claude = Join-Path $local 'Claude-Data\claude_pzs8sxrjxfjjc'
+    $links = Join-Path $Work 'ai-outside'
+    $cacheFiles = @(
+        (Join-Path $cursor 'Cache\Cache_Data\old.tmp'),
+        (Join-Path $codex 'Code Cache\old.tmp'),
+        (Join-Path $claude 'GPUCache\old.tmp')
+    )
+    $keepFiles = @(
+        (Join-Path $cursor 'User\workspaceStorage\settings.json'),
+        (Join-Path $codex 'Network\Cookies'),
+        (Join-Path $codex 'Session Storage\history.json'),
+        (Join-Path $claude 'models\local.bin'),
+        (Join-Path $claude 'claude-code-sessions\chat.jsonl'),
+        (Join-Path $links 'Cache\outside.bin')
+    )
+    foreach ($file in ($cacheFiles + $keepFiles)) { New-OldFile $file 42 }
+    $fresh = Join-Path $cursor 'Cache\new.tmp'
+    [IO.File]::WriteAllText($fresh,'latest')
+    $linkedApp = Join-Path $roaming 'Claude'
+    New-Item -ItemType Junction -Path $linkedApp -Target $links | Out-Null
+    try {
+        $targets = @(Get-AiCacheTargets -LocalAppData $local -RoamingAppData $roaming)
+        Assert-True ($targets.Count -eq 3) "Expected three exact cache leaves, got $($targets.Count)."
+        foreach ($target in $targets) {
+            Assert-True (-not $target.Admin -and $target.MinAgeHours -eq 24 -and $target.ApprovedRoot -eq $target.Path) 'AI cache descriptor has an unsafe boundary.'
+        }
+        $result = Remove-JunkPaths -Paths $targets -IsAdmin:$false
+        Assert-True ($result.Count -eq 3 -and $result.Bytes -eq 126 -and $result.Errors.Count -eq 0) 'Unexpected AI cleanup count, size or error.'
+        foreach ($file in $cacheFiles) { Assert-True (-not (Test-Path -LiteralPath $file)) 'Old cache file was kept.' }
+        foreach ($file in ($keepFiles + $fresh)) { Assert-True (Test-Path -LiteralPath $file -PathType Leaf) 'A protected or recent file was removed.' }
+        Assert-True (Test-Path -LiteralPath (Join-Path $cursor 'Cache\Cache_Data') -PathType Container) 'Cache directory was removed.'
+    } finally { [IO.Directory]::Delete($linkedApp) }
 }
 #endregion
 
